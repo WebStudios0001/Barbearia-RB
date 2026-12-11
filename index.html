@@ -3,432 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barbearia RB</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
+<meta name="theme-color" content="#090909">
+<title>Barbearia RB | Estilo, cuidado e atitude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#090909;
-  --gold:#d5ad62;
-  --gold2:#f1d49a;
-  --white:#f7f4ed;
-  --muted:#aaa49a;
-  --line:#30291e;
-}
+:root{--bg:#090909;--panel:#141310;--gold:#d5ad62;--gold2:#f1d49a;--white:#f7f4ed;--muted:#aaa49a;--line:#30291e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1160px,91%);margin:auto}
+header{position:fixed;z-index:20;inset:0 0 auto;background:#090909df;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:1.5px}.logo{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:"Playfair Display";font-size:18px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:2px}.links{display:flex;gap:29px;color:#ddd;font-size:13px}.links a{transition:.25s}.links a:hover{color:var(--gold)}.nav-cta,.btn{border:0;border-radius:3px;background:var(--gold);color:#17120a;padding:13px 19px;font-weight:700;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.nav-cta:hover,.btn:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 25px #d5ad6230}.menu-btn{display:none;background:none;border:1px solid var(--line);color:white;padding:9px 12px;border-radius:3px}
+.hero{min-height:740px;padding:150px 0 90px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#080808 0%,#080808f2 42%,#08080865 100%),url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 48%,#d5ad6218,transparent 36%);pointer-events:none}.hero-content{position:relative;max-width:690px}.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px;font-weight:700}.hero h1{font:800 clamp(46px,7vw,82px)/1.04 "Playfair Display",serif;margin:20px 0}.hero h1 span{color:var(--gold)}.hero p{color:#c1bbb1;max-width:510px;line-height:1.8;font-size:16px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn-outline{border:1px solid #88734f;color:var(--white);padding:13px 19px;border-radius:3px;font-weight:600;transition:.25s}.btn-outline:hover{background:#d5ad6218;border-color:var(--gold)}.hero-note{margin-top:54px;display:flex;gap:30px;flex-wrap:wrap;color:#c9c1b5;font-size:12px}.hero-note strong{color:var(--gold);font-size:18px;display:block;margin-bottom:3px}
+section{padding:92px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 46px}.section-head h2{font:700 clamp(32px,4vw,48px) "Playfair Display",serif;margin:13px 0}.section-head p{color:var(--muted);line-height:1.7}.services{background:#100f0d}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.service{background:linear-gradient(145deg,#1a1814,#111);border:1px solid var(--line);padding:27px;position:relative;overflow:hidden;transition:.3s}.service:hover{transform:translateY(-7px);border-color:#987a48;box-shadow:0 16px 35px #0008}.service .num{color:var(--gold);font:700 13px "Playfair Display"}.service h3{font:700 22px "Playfair Display";margin:18px 0 8px}.service p{color:var(--muted);font-size:13px;line-height:1.6;min-height:40px}.price{color:var(--gold2);font:700 25px "Playfair Display";margin-top:20px}.price small{font:400 11px "DM Sans";color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about-photo{min-height:460px;position:relative;background:linear-gradient(0deg,#0008,#0000),url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85") center/cover;border:1px solid #6b5534}.about-photo:after{content:"RB";position:absolute;right:-17px;bottom:-17px;background:var(--gold);color:#17120a;font:700 36px "Playfair Display";padding:17px 23px}.about-copy h2{font:700 42px "Playfair Display";margin:14px 0}.about-copy p{color:var(--muted);line-height:1.85}.checks{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:25px 0;color:#e9dfce;font-size:13px}.checks span:before{content:"✦";color:var(--gold);margin-right:9px}
+.reviews{background:#100f0d}.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.review{padding:26px;background:#191713;border:1px solid var(--line)}.stars{color:var(--gold);letter-spacing:3px}.review blockquote{margin:17px 0;color:#e4ded3;line-height:1.75}.review strong{display:block;font-size:13px}.review small{color:var(--muted)}
+.booking{background:linear-gradient(120deg,#17130d,#0c0b09);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.booking h2{font:700 42px "Playfair Display";margin:14px 0}.booking p{color:var(--muted);line-height:1.8}.booking-form{background:#0b0b0a;padding:30px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--gold2);letter-spacing:1px}.field input,.field select{background:#171613;border:1px solid #403728;color:white;padding:13px;outline:none;border-radius:2px}.field input:focus,.field select:focus{border-color:var(--gold)}.booking-form .btn{grid-column:1/-1;width:100%;margin-top:5px}
+footer{padding:32px 0;color:var(--muted);font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}.footer-brand{color:var(--gold);font-weight:700;letter-spacing:2px}.whatsapp-float{position:fixed;z-index:30;right:22px;bottom:22px;background:#20c66a;color:#06170d;border-radius:50px;padding:14px 19px;font-weight:700;box-shadow:0 8px 28px #0008;transition:.25s}.whatsapp-float:hover{transform:translateY(-4px)}.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif}
-a{text-decoration:none;color:inherit}
-.wrap{width:min(1160px,91%);margin:auto}
+/* BOTÕES E CARRINHO */
+.add-service{margin-top:18px;width:100%;padding:11px 12px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;border-radius:3px;cursor:pointer;transition:.2s}
+.add-service:hover{background:var(--gold);color:#17120a}
+.cart-link{color:var(--gold2);font-size:13px;font-weight:700;border:1px solid var(--line);padding:10px 13px;border-radius:3px}
+.cart-link span{display:inline-grid;place-items:center;margin-left:5px;min-width:21px;height:21px;border-radius:50%;background:var(--gold);color:#17120a;font-size:11px}
+.cart-section{background:#0d0c0a}
+.cart-box{max-width:820px;margin:auto;background:#15130f;border:1px solid var(--line);padding:25px}
+.cart-items{display:grid;gap:12px}
+.empty-cart{color:var(--muted);text-align:center;padding:20px}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}
+.cart-row strong{display:block}
+.cart-row small{color:var(--muted)}
+.cart-controls{display:flex;align-items:center;gap:9px}
+.cart-controls button{width:29px;height:29px;border:1px solid #6c5838;background:transparent;color:var(--gold2);border-radius:3px;cursor:pointer}
+.cart-controls .remove{width:auto;padding:0 9px;color:#e9a29a;border-color:#75423d}
+.cart-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;flex-wrap:wrap}
+.cart-footer strong{font-size:20px;color:var(--gold2)}
+.cart-footer .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+@media(max-width:800px){.cart-link{display:none}}
+@media(max-width:520px){.cart-box{padding:16px}.cart-row{align-items:flex-start;flex-direction:column}.cart-footer{align-items:stretch}.cart-footer .btn{width:100%}}
 
-header{
-  position:fixed;z-index:20;inset:0 0 auto;
-  background:#090909df;backdrop-filter:blur(14px);
-  border-bottom:1px solid #ffffff12;
-}
-.nav{height:78px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:1.5px}
-.logo{
-  width:43px;height:43px;border:1px solid var(--gold);
-  border-radius:50%;display:grid;place-items:center;
-  color:var(--gold);font-family:"Playfair Display";font-size:18px;
-}
-.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px}
-.links{display:flex;gap:29px;color:#ddd;font-size:13px}
-.links a:hover{color:var(--gold)}
-.nav-cta,.btn{
-  border:0;border-radius:3px;background:var(--gold);
-  color:#17120a;padding:13px 19px;font-weight:700;
-  cursor:pointer;transition:.25s;display:inline-flex;
-  align-items:center;justify-content:center;gap:8px;
-}
-.btn:hover,.nav-cta:hover{background:var(--gold2);transform:translateY(-2px)}
-.menu-btn{display:none;background:none;border:1px solid var(--line);color:white;padding:9px 12px}
-
-.hero{
-  min-height:740px;padding:150px 0 90px;
-  display:flex;align-items:center;position:relative;overflow:hidden;
-  background:linear-gradient(90deg,#080808 0%,#080808f2 42%,#08080865 100%),
-  url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat;
-}
-.hero-content{position:relative;max-width:690px}
-.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px;font-weight:700}
-.hero h1{font:800 clamp(46px,7vw,82px)/1.04 "Playfair Display",serif;margin:20px 0}
-.hero h1 span{color:var(--gold)}
-.hero p{color:#c1bbb1;max-width:510px;line-height:1.8}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
-.btn-outline{border:1px solid #88734f;color:var(--white);padding:13px 19px;border-radius:3px}
-.hero-note{margin-top:54px;display:flex;gap:30px;flex-wrap:wrap;color:#c9c1b5;font-size:12px}
-.hero-note strong{color:var(--gold);font-size:18px;display:block}
-
-section{padding:92px 0}
-.section-head{text-align:center;max-width:650px;margin:0 auto 46px}
-.section-head h2{font:700 clamp(32px,4vw,48px) "Playfair Display",serif;margin:13px 0}
-.section-head p{color:var(--muted);line-height:1.7}
-
-.services,.reviews{background:#100f0d}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.service{
-  background:linear-gradient(145deg,#1a1814,#111);
-  border:1px solid var(--line);padding:27px;transition:.3s;
-}
-.service:hover{transform:translateY(-7px);border-color:#987a48}
-.service .num{color:var(--gold);font-size:13px}
-.service h3{font:700 22px "Playfair Display";margin:18px 0 8px}
-.service p{color:var(--muted);font-size:13px;line-height:1.6;min-height:40px}
-.price{color:var(--gold2);font:700 25px "Playfair Display";margin-top:20px}
-.price small{font:400 11px "DM Sans";color:var(--muted)}
-
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.about-photo{
-  min-height:460px;
-  background:linear-gradient(0deg,#0008,#0000),
-  url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85") center/cover;
-  border:1px solid #6b5534;
-}
-.about-copy h2,.booking h2{font:700 42px "Playfair Display";margin:14px 0}
-.about-copy p,.booking p{color:var(--muted);line-height:1.85}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:25px 0;font-size:13px}
-.checks span:before{content:"✦";color:var(--gold);margin-right:9px}
-
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.review{padding:26px;background:#191713;border:1px solid var(--line)}
-.stars{color:var(--gold);letter-spacing:3px}
-.review blockquote{margin:17px 0;color:#e4ded3;line-height:1.75}
-.review strong{display:block;font-size:13px}
-.review small{color:var(--muted)}
-
-.booking{background:linear-gradient(120deg,#17130d,#0c0b09);border-block:1px solid var(--line)}
-.booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
-.booking-form{
-  background:#0b0b0a;padding:30px;border:1px solid var(--line);
-  display:grid;grid-template-columns:1fr 1fr;gap:14px;
-}
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full{grid-column:1/-1}
-.field label{font-size:11px;color:var(--gold2);letter-spacing:1px}
-.field input,.field select{
-  background:#171613;border:1px solid #403728;color:white;
-  padding:13px;outline:none;border-radius:2px;
-}
-.field input:focus,.field select:focus{border-color:var(--gold)}
-.booking-form .btn{grid-column:1/-1;width:100%;margin-top:5px}
-
-footer{padding:32px 0;color:var(--muted);font-size:12px}
-.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-brand{color:var(--gold);font-weight:700;letter-spacing:2px}
-.whatsapp-float{
-  position:fixed;z-index:30;right:22px;bottom:22px;
-  background:#20c66a;color:#06170d;border-radius:50px;
-  padding:14px 19px;font-weight:700;box-shadow:0 8px 28px #0008;
-}
-.reveal{opacity:0;transform:translateY(25px);transition:.7s}
-.reveal.visible{opacity:1;transform:none}
-
-@media(max-width:800px){
-  .links{
-    display:none;position:absolute;top:78px;left:0;right:0;
-    background:#10100e;padding:22px 5%;flex-direction:column;
-  }
-  .links.open{display:flex}
-  .menu-btn{display:block}
-  .nav-cta{display:none}
-  .hero{min-height:690px;background-position:62% center}
-  .service-grid,.review-grid{grid-template-columns:1fr 1fr}
-  .about-grid,.booking-grid{grid-template-columns:1fr;gap:35px}
-  .about-photo{min-height:350px}
-}
-@media(max-width:520px){
-  section{padding:70px 0}
-  .service-grid,.review-grid{grid-template-columns:1fr}
-  .hero{padding-top:130px}
-  .booking-form{grid-template-columns:1fr;padding:20px}
-  .field.full,.booking-form .btn{grid-column:auto}
-  .about-copy h2,.booking h2{font-size:34px}
-  .whatsapp-float{right:13px;bottom:13px;padding:12px 15px;font-size:13px}
-}
+@media(max-width:800px){.links{display:none;position:absolute;top:78px;left:0;right:0;background:#10100e;padding:22px 5%;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}.hero{min-height:690px;background-position:62% center}.service-grid,.review-grid{grid-template-columns:1fr 1fr}.about-grid,.booking-grid{grid-template-columns:1fr;gap:35px}.about-photo{min-height:350px}.booking-grid{gap:25px}}
+@media(max-width:520px){section{padding:70px 0}.service-grid,.review-grid{grid-template-columns:1fr}.hero{padding-top:130px}.hero-note{gap:18px}.booking-form{grid-template-columns:1fr;padding:20px}.field.full,.booking-form .btn{grid-column:auto}.about-copy h2,.booking h2{font-size:34px}.whatsapp-float{right:13px;bottom:13px;padding:12px 15px;font-size:13px}}
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#inicio">
-      <span class="logo">RB</span>
-      <span>BARBEARIA RB<small>ESTILO • CUIDADO • ATITUDE</small></span>
-    </a>
-
-    <nav class="links" id="links">
-      <a href="#inicio">Início</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#avaliacoes">Avaliações</a>
-      <a href="#agendar">Agendar</a>
-    </nav>
-
-    <a class="nav-cta" href="#agendar">Agendar horário ↗</a>
-    <button class="menu-btn" id="menuBtn">☰</button>
-  </div>
-</header>
+<header><div class="wrap nav">
+<a class="brand" href="#inicio"><span class="logo">RB</span><span>BARBEARIA RB<small>ESTILO • CUIDADO • ATITUDE</small></span></a>
+<nav class="links" id="links"><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#avaliacoes">Avaliações</a><a href="#agendar">Agendar</a></nav>
+<a class="nav-cta" href="#agendar">Agendar horário ↗</a>
+<a class="cart-link" href="#carrinho">🛒 Carrinho <span id="cartCount">0</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+</div></header>
 
 <main>
+<section class="hero" id="inicio"><div class="wrap"><div class="hero-content reveal">
+<div class="eyebrow">Sua melhor versão começa aqui</div>
+<h1>Mais que um corte.<br><span>Uma identidade.</span></h1>
+<p>Na Barbearia RB, cada detalhe importa. Atendimento de qualidade, profissionalismo e cuidado para você sair daqui com estilo e satisfação.</p>
+<div class="hero-actions"><a class="btn" href="#agendar">AGENDAR MEU HORÁRIO ↗</a><a class="btn-outline" href="#servicos">VER SERVIÇOS</a></div>
+<div class="hero-note"><div><strong>5.0 ★</strong>Avaliações positivas</div><div><strong>RB</strong>Atendimento profissional</div><div><strong>São Bernardo</strong>Parque Imigrantes</div></div>
+</div></div></section>
 
-<section class="hero" id="inicio">
-  <div class="wrap">
-    <div class="hero-content reveal">
-      <div class="eyebrow">Sua melhor versão começa aqui</div>
-      <h1>Mais que um corte.<br><span>Uma identidade.</span></h1>
-      <p>Na Barbearia RB, cada detalhe importa. Atendimento de qualidade, profissionalismo e cuidado para você sair daqui com estilo e satisfação.</p>
+<section class="services" id="servicos"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">Nosso cardápio</div><h2>Serviços & valores</h2><p>Escolha o cuidado ideal para você. Qualidade e atenção em cada atendimento.</p></div>
+<div class="service-grid">
+<article class="service reveal" data-name="Corte" data-price="35"><span class="num">01 / CABELO</span><h3>Corte</h3><p>Um visual renovado, com acabamento feito nos detalhes.</p><div class="price">R$ 35 <small>/ atendimento</small></div><button class="add-service" type="button">Adicionar ao carrinho +</button></article>
+<article class="service reveal" data-name="Barba" data-price="20"><span class="num">02 / BARBA</span><h3>Barba</h3><p>Cuidado e alinhamento para deixar seu estilo em dia.</p><div class="price">R$ 20 <small>/ atendimento</small></div><button class="add-service" type="button">Adicionar ao carrinho +</button></article>
+<article class="service reveal" data-name="Corte + Barba" data-price="60"><span class="num">03 / COMBO</span><h3>Corte + Barba</h3><p>O combo completo para renovar o visual.</p><div class="price">R$ 60 <small>/ atendimento</small></div><button class="add-service" type="button">Adicionar ao carrinho +</button></article>
+<article class="service reveal" data-name="Descoloração" data-price="50"><span class="num">04 / COLORAÇÃO</span><h3>Descoloração</h3><p>Transforme seu visual com um novo estilo.</p><div class="price">R$ 50 <small>/ a partir de</small></div><button class="add-service" type="button">Adicionar ao carrinho +</button></article>
+<article class="service reveal" data-name="Luzes" data-price="40"><span class="num">05 / COLORAÇÃO</span><h3>Luzes</h3><p>Ilumine o visual com um resultado personalizado.</p><div class="price">R$ 40 <small>/ a partir de</small></div><button class="add-service" type="button">Adicionar ao carrinho +</button></article>
+<article class="service reveal" data-name="Progressiva" data-price="40"><span class="num">06 / TRATAMENTO</span><h3>Progressiva</h3><p>Tratamento para alinhar os fios e renovar o visual.</p><div class="price">R$ 40 <small>/ a partir de</small></div><button class="add-service" type="button">Adicionar ao carrinho +</button></article>
+</div></div></section>
 
-      <div class="hero-actions">
-        <a class="btn" href="#agendar">AGENDAR MEU HORÁRIO ↗</a>
-        <a class="btn-outline" href="#servicos">VER SERVIÇOS</a>
-      </div>
-
-      <div class="hero-note">
-        <div><strong>5.0 ★</strong>Avaliações positivas</div>
-        <div><strong>RB</strong>Atendimento profissional</div>
-        <div><strong>São Bernardo</strong>Parque Imigrantes</div>
-      </div>
-    </div>
-  </div>
+<section class="cart-section" id="carrinho">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow">Seu pedido</div>
+<h2>Meu carrinho</h2>
+<p>Confira os serviços escolhidos antes de enviar sua solicitação.</p>
+</div>
+<div class="cart-box">
+<div id="cartItems" class="cart-items"><p class="empty-cart">Seu carrinho está vazio. Escolha um serviço para começar.</p></div>
+<div class="cart-footer">
+<strong>Total: <span id="cartTotal">R$ 0,00</span></strong>
+<button class="btn" id="sendCart" type="button" disabled>ENVIAR PEDIDO PELO WHATSAPP ↗</button>
+</div>
+</div>
+</div>
 </section>
 
-<section class="services" id="servicos">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">Nosso cardápio</div>
-      <h2>Serviços & valores</h2>
-      <p>Escolha o cuidado ideal para você. Qualidade e atenção em cada atendimento.</p>
-    </div>
+<section id="sobre"><div class="wrap about-grid"><div class="about-photo reveal" role="img" aria-label="Ambiente de barbearia"></div><div class="about-copy reveal"><div class="eyebrow">Conheça a RB</div><h2>Seu estilo merece atenção de verdade.</h2><p>A Barbearia RB é o lugar para cuidar do visual com pontualidade, limpeza, qualidade e profissionalismo. Nosso objetivo é que você se sinta bem atendido do início ao fim.</p><p>Também trabalhamos com cortes infantis, barba com navalha e outros cuidados. Consulte a disponibilidade e os valores pelo WhatsApp.</p><div class="checks"><span>Atendimento cuidadoso</span><span>Ambiente acolhedor</span><span>Profissionalismo</span><span>Qualidade no serviço</span></div><a class="btn" href="https://wa.me/5511963040734" target="_blank" rel="noopener">FALAR COM A RB ↗</a></div></div></section>
 
-    <div class="service-grid">
-      <article class="service reveal">
-        <span class="num">01 / CABELO</span>
-        <h3>Corte</h3>
-        <p>Um visual renovado, com acabamento feito nos detalhes.</p>
-        <div class="price">R$ 35 <small>/ atendimento</small></div>
-      </article>
+<section class="reviews" id="avaliacoes"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">Quem conhece, recomenda</div><h2>O que os clientes dizem</h2><p>Experiências compartilhadas por clientes da Barbearia RB.</p></div><div class="review-grid">
+<article class="review reveal"><div class="stars">★★★★★</div><blockquote>“É sempre muito bom ser atendido com qualidade desde o entrar até o sair com satisfação no serviço que foi fazer. Deus te abençoe sempre...”</blockquote><strong>Rodrygo De Oliveira Souza</strong><small>Cliente • avaliação 5 estrelas</small></article>
+<article class="review reveal"><div class="stars">★★★★★</div><blockquote>“Bom atendimento parabéns.”</blockquote><strong>Roberto Euzebio Cecilio</strong><small>Cliente • avaliação 5 estrelas</small></article>
+<article class="review reveal"><div class="stars">★★★★★</div><blockquote>“Profissional, e desenrolado.”</blockquote><strong>Danilo Costa</strong><small>Cliente • avaliação 5 estrelas</small></article>
+</div></div></section>
 
-      <article class="service reveal">
-        <span class="num">02 / BARBA</span>
-        <h3>Barba</h3>
-        <p>Cuidado e alinhamento para deixar seu estilo em dia.</p>
-        <div class="price">R$ 20 <small>/ atendimento</small></div>
-      </article>
-
-      <article class="service reveal">
-        <span class="num">03 / COMBO</span>
-        <h3>Corte + Barba</h3>
-        <p>O combo completo para renovar o visual.</p>
-        <div class="price">R$ 60 <small>/ atendimento</small></div>
-      </article>
-
-      <article class="service reveal">
-        <span class="num">04 / COLORAÇÃO</span>
-        <h3>Descoloração</h3>
-        <p>Transforme seu visual com um novo estilo.</p>
-        <div class="price">R$ 50 <small>/ a partir de</small></div>
-      </article>
-
-      <article class="service reveal">
-        <span class="num">05 / COLORAÇÃO</span>
-        <h3>Luzes</h3>
-        <p>Ilumine o visual com um resultado personalizado.</p>
-        <div class="price">R$ 40 <small>/ a partir de</small></div>
-      </article>
-
-      <article class="service reveal">
-        <span class="num">06 / TRATAMENTO</span>
-        <h3>Progressiva</h3>
-        <p>Tratamento para alinhar os fios e renovar o visual.</p>
-        <div class="price">R$ 40 <small>/ a partir de</small></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="sobre">
-  <div class="wrap about-grid">
-    <div class="about-photo reveal"></div>
-
-    <div class="about-copy reveal">
-      <div class="eyebrow">Conheça a RB</div>
-      <h2>Seu estilo merece atenção de verdade.</h2>
-      <p>A Barbearia RB é o lugar para cuidar do visual com pontualidade, limpeza, qualidade e profissionalismo. Nosso objetivo é que você se sinta bem atendido do início ao fim.</p>
-      <p>Também trabalhamos com cortes infantis, barba com navalha e outros cuidados. Consulte a disponibilidade e os valores pelo WhatsApp.</p>
-
-      <div class="checks">
-        <span>Atendimento cuidadoso</span>
-        <span>Ambiente acolhedor</span>
-        <span>Profissionalismo</span>
-        <span>Qualidade no serviço</span>
-      </div>
-
-      <a class="btn" href="https://wa.me/5511963040734" target="_blank">FALAR COM A RB ↗</a>
-    </div>
-  </div>
-</section>
-
-<section class="reviews" id="avaliacoes">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">Quem conhece, recomenda</div>
-      <h2>O que os clientes dizem</h2>
-      <p>Experiências compartilhadas por clientes da Barbearia RB.</p>
-    </div>
-
-    <div class="review-grid">
-      <article class="review reveal">
-        <div class="stars">★★★★★</div>
-        <blockquote>“É sempre muito bom ser atendido com qualidade desde o entrar até o sair com satisfação no serviço que foi fazer. Deus te abençoe sempre...”</blockquote>
-        <strong>Rodrygo De Oliveira Souza</strong>
-        <small>Cliente • avaliação 5 estrelas</small>
-      </article>
-
-      <article class="review reveal">
-        <div class="stars">★★★★★</div>
-        <blockquote>“Bom atendimento parabéns.”</blockquote>
-        <strong>Roberto Euzebio Cecilio</strong>
-        <small>Cliente • avaliação 5 estrelas</small>
-      </article>
-
-      <article class="review reveal">
-        <div class="stars">★★★★★</div>
-        <blockquote>“Profissional, e desenrolado.”</blockquote>
-        <strong>Danilo Costa</strong>
-        <small>Cliente • avaliação 5 estrelas</small>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="booking" id="agendar">
-  <div class="wrap booking-grid">
-    <div class="reveal">
-      <div class="eyebrow">Vamos marcar?</div>
-      <h2>Seu próximo visual começa com um agendamento.</h2>
-      <p>Preencha os dados e envie sua solicitação diretamente pelo WhatsApp da Barbearia RB. A confirmação do horário será feita pela equipe.</p>
-      <p><strong style="color:var(--gold2)">Endereço</strong><br>R. Paraíba, 120 – Parque Imigrantes<br>São Bernardo do Campo – SP, 09843-630</p>
-      <p><strong style="color:var(--gold2)">Telefone</strong><br>(11) 96304-0734</p>
-    </div>
-
-    <form class="booking-form reveal" id="bookingForm">
-      <div class="field full">
-        <label for="name">SEU NOME</label>
-        <input id="name" required placeholder="Como podemos te chamar?">
-      </div>
-
-      <div class="field">
-        <label for="service">SERVIÇO</label>
-        <select id="service" required>
-          <option value="">Escolha um serviço</option>
-          <option>Corte — R$ 35</option>
-          <option>Barba — R$ 20</option>
-          <option>Corte + Barba — R$ 60</option>
-          <option>Descoloração — R$ 50</option>
-          <option>Luzes — R$ 40</option>
-          <option>Progressiva — R$ 40</option>
-          <option>Outro serviço</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="date">DATA DE PREFERÊNCIA</label>
-        <input id="date" type="date" required>
-      </div>
-
-      <div class="field">
-        <label for="time">HORÁRIO DE PREFERÊNCIA</label>
-        <input id="time" type="time" required>
-      </div>
-
-      <div class="field">
-        <label for="contact">OBSERVAÇÃO (OPCIONAL)</label>
-        <input id="contact" placeholder="Ex.: corte degradê">
-      </div>
-
-      <button class="btn" type="submit">ENVIAR PELO WHATSAPP ↗</button>
-    </form>
-  </div>
-</section>
-
+<section class="booking" id="agendar"><div class="wrap booking-grid"><div class="reveal"><div class="eyebrow">Vamos marcar?</div><h2>Seu próximo visual começa com um agendamento.</h2><p>Preencha os dados e envie sua solicitação diretamente pelo WhatsApp da Barbearia RB. A confirmação do horário será feita pela equipe.</p><p><strong style="color:var(--gold2)">Endereço</strong><br>R. Paraíba, 120 – Parque Imigrantes<br>São Bernardo do Campo – SP, 09843-630</p><p><strong style="color:var(--gold2)">Telefone</strong><br>(11) 96304-0734</p></div>
+<form class="booking-form reveal" id="bookingForm">
+<div class="field full"><label for="name">SEU NOME</label><input id="name" required placeholder="Como podemos te chamar?"></div>
+<div class="field"><label for="service">SERVIÇO</label><select id="service" required><option value="">Escolha um serviço</option><option>Corte — R$ 35</option><option>Barba — R$ 20</option><option>Corte + Barba — R$ 60</option><option>Descoloração — R$ 50</option><option>Luzes — R$ 40</option><option>Progressiva — R$ 40</option><option>Outro serviço</option></select></div>
+<div class="field"><label for="date">DATA DE PREFERÊNCIA</label><input id="date" type="date" required></div>
+<div class="field"><label for="time">HORÁRIO DE PREFERÊNCIA</label><input id="time" type="time" required></div>
+<div class="field"><label for="contact">OBSERVAÇÃO (OPCIONAL)</label><input id="contact" placeholder="Ex.: corte degradê"></div>
+<button class="btn" type="submit">ENVIAR PELO WHATSAPP ↗</button>
+</form></div></section>
 </main>
 
-<footer>
-  <div class="wrap footer-row">
-    <div>
-      <div class="footer-brand">BARBEARIA RB</div>
-      <div>Estilo, cuidado e atitude.</div>
-    </div>
-    <div>R. Paraíba, 120 • Parque Imigrantes • São Bernardo do Campo - SP</div>
-    <div>© <span id="year"></span> Barbearia RB</div>
-  </div>
-</footer>
+<footer><div class="wrap footer-row"><div><div class="footer-brand">BARBEARIA RB</div><div>Estilo, cuidado e atitude.</div></div><div>R. Paraíba, 120 • Parque Imigrantes • São Bernardo do Campo - SP</div><div>© <span id="year"></span> Barbearia RB</div></div></footer>
 
-<a class="whatsapp-float" href="https://wa.me/5511963040734?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Barbearia%20RB!" target="_blank">
-  ◉ WhatsApp
-</a>
+<a class="whatsapp-float" href="https://wa.me/5511963040734?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Barbearia%20RB!" target="_blank" rel="noopener">◉ WhatsApp</a>
 
 <script>
-const menuBtn = document.getElementById('menuBtn');
-const links = document.getElementById('links');
+const menuBtn=document.getElementById('menuBtn'),links=document.getElementById('links');
+menuBtn.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
 
-menuBtn.addEventListener('click', () => {
-  links.classList.toggle('open');
-});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+  }
+}),{threshold:.12});
 
-links.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => links.classList.remove('open'));
-});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-document.getElementById('year').textContent = new Date().getFullYear();
+const dateInput=document.getElementById('date');
+const today=new Date();
+dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split('T')[0];
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
+// CARRINHO DE SERVIÇOS
+const cart=[];
+const money=value=>value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+function renderCart(){
+  const itemsEl=document.getElementById('cartItems');
+  const countEl=document.getElementById('cartCount');
+  const totalEl=document.getElementById('cartTotal');
+  const sendBtn=document.getElementById('sendCart');
+
+  const count=cart.reduce((sum,item)=>sum+item.qty,0);
+  const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+  countEl.textContent=count;
+  totalEl.textContent=money(total);
+  sendBtn.disabled=cart.length===0;
+
+  if(cart.length===0){
+    itemsEl.innerHTML='<p class="empty-cart">Seu carrinho está vazio. Escolha um serviço para começar.</p>';
+    return;
+  }
+
+  itemsEl.innerHTML=cart.map((item,index)=>`
+    <div class="cart-row">
+      <div>
+        <strong>${item.name}</strong>
+        <small>${money(item.price)} cada</small>
+      </div>
+      <div class="cart-controls">
+        <button type="button" onclick="changeQty(${index},-1)">−</button>
+        <span>${item.qty}</span>
+        <button type="button" onclick="changeQty(${index},1)">+</button>
+        <button type="button" class="remove" onclick="removeItem(${index})">Remover</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeQty(index,amount){
+  cart[index].qty+=amount;
+  if(cart[index].qty<=0)cart.splice(index,1);
+  renderCart();
+}
+
+function removeItem(index){
+  cart.splice(index,1);
+  renderCart();
+}
+
+document.querySelectorAll('.add-service').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const card=button.closest('.service');
+    const name=card.dataset.name;
+    const price=Number(card.dataset.price);
+    const existing=cart.find(item=>item.name===name);
+
+    if(existing)existing.qty++;
+    else cart.push({name,price,qty:1});
+
+    renderCart();
+
+    button.textContent='Adicionado ✓';
+    setTimeout(()=>button.textContent='Adicionar ao carrinho +',1100);
+
+    document.getElementById('carrinho').scrollIntoView({behavior:'smooth'});
   });
-}, {threshold:.12});
+});
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.getElementById('sendCart').addEventListener('click',()=>{
+  if(cart.length===0)return;
 
-const dateInput = document.getElementById('date');
-const today = new Date();
+  const lines=cart.map(item=>`${item.qty}x ${item.name} - ${money(item.price*item.qty)}`);
+  const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
 
-dateInput.min = new Date(
-  today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split('T')[0];
+  const message=`Olá! Gostaria de solicitar estes serviços na Barbearia RB:\n\n${lines.join('\n')}\n\nTotal: ${money(total)}\n\nGostaria de combinar um horário.`;
 
-document.getElementById('bookingForm').addEventListener('submit', e => {
+  window.open('https://wa.me/5511963040734?text='+encodeURIComponent(message),'_blank');
+});
+
+renderCart();
+
+// FORMULÁRIO DE AGENDAMENTO
+document.getElementById('bookingForm').addEventListener('submit',e=>{
   e.preventDefault();
 
-  const name = document.getElementById('name').value.trim();
-  const service = document.getElementById('service').value;
-  const date = document.getElementById('date').value;
-  const time = document.getElementById('time').value;
-  const note = document.getElementById('contact').value.trim();
+  const name=document.getElementById('name').value.trim();
+  const service=document.getElementById('service').value;
+  const date=document.getElementById('date').value;
+  const time=document.getElementById('time').value;
+  const note=document.getElementById('contact').value.trim();
 
-  const dateBR = date.split('-').reverse().join('/');
+  const dateBR=date.split('-').reverse().join('/');
 
-  const message =
-    `Olá! Gostaria de solicitar um agendamento na Barbearia RB.%0A%0A` +
-    `*Nome:* ${encodeURIComponent(name)}%0A` +
-    `*Serviço:* ${encodeURIComponent(service)}%0A` +
-    `*Data:* ${encodeURIComponent(dateBR)}%0A` +
-    `*Horário:* ${encodeURIComponent(time)}%0A` +
-    `*Observação:* ${encodeURIComponent(note || 'Nenhuma')}`;
+  const message=`Olá! Gostaria de solicitar um agendamento na Barbearia RB.%0A%0A*Nome:* ${encodeURIComponent(name)}%0A*Serviço:* ${encodeURIComponent(service)}%0A*Data:* ${encodeURIComponent(dateBR)}%0A*Horário:* ${encodeURIComponent(time)}%0A*Observação:* ${encodeURIComponent(note||'Nenhuma')}`;
 
-  window.open(
-    'https://wa.me/5511963040734?text=' + message,
-    '_blank'
-  );
+  window.open('https://wa.me/5511963040734?text='+message,'_blank');
 });
 </script>
-
 </body>
 </html>
